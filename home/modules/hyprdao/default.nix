@@ -18,5 +18,6 @@
     ./doom/doom.nix
     ./vesktop.nix
     ./mpv.nix
+    ./greatlovefetch.nix
   ];
 }
