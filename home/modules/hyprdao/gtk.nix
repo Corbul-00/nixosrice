@@ -4,7 +4,7 @@ let
   # The upstream icon set ships pink/mauve folder icons. A fixed sed list
   # misses most of those shades, so recolor by hue instead: any red/pink/
   # magenta fill becomes deep blue at a similar lightness. Blues, grays,
-  # and whites are left alone.
+  # and whites are left alone...
   recolorIcons = pkgs.writeText "hyprdao-recolor-icons.py" ''
     import colorsys
     import re
