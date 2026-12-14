@@ -190,7 +190,7 @@ fn render(quote: &(&str, &str, &str), width: usize, color: bool) -> String {
     let row = |text: &str, code: &str| -> String {
         let pad = inner - text_width(text);
         format!(
-            "{} {}{}{} {}",
+            "{} {}{} {}",
             paint("│", SEAL),
             paint(text, code),
             " ".repeat(pad),
