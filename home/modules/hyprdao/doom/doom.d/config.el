@@ -23,13 +23,18 @@
 ;; on_colors / on_highlights.
 (setq doom-theme 'doom-tokyo-night)
 
+;; One dark-blue background everywhere: dashboard, sidebar, and file
+;; buffers. Doom's solaire-mode normally makes "real" file buffers
+;; darker than the dashboard/sidebar, which is the shift you see when
+;; opening a file, so the solaire faces are pinned to the same colors.
 (custom-set-faces!
-  '(default                     :background "#030507" :foreground "#F2F4F6")
+  '(default                     :background "#0D1626" :foreground "#F2F4F6")
   '(cursor                      :background "#9FC3E8")
   '(region                      :background "#12365E")
-  '(hl-line                     :background "#090D12")
-  '(line-number                 :foreground "#315B86")
-  '(line-number-current-line    :foreground "#9FC3E8" :bold t)
+  '(hl-line                     :background "#16233A")
+  '(fringe                      :background "#0D1626" :foreground "#315B86")
+  '(line-number                 :background "#0D1626" :foreground "#315B86")
+  '(line-number-current-line    :background "#16233A" :foreground "#9FC3E8" :bold t)
   '(vertical-border              :foreground "#315B86")
   '(font-lock-comment-face       :foreground "#9AA6B2" :italic t)
   '(font-lock-keyword-face       :foreground "#4A7FB5" :bold t)
@@ -38,8 +43,25 @@
   '(font-lock-constant-face      :foreground "#A9C8E4")
   '(font-lock-type-face          :foreground "#F2F4F6")
   '(doom-modeline-bar            :background "#9FC3E8")
-  '(mode-line                    :background "#090D12" :foreground "#F2F4F6")
-  '(mode-line-inactive           :background "#090D12" :foreground "#9AA6B2"))
+  '(mode-line                    :background "#0A1120" :foreground "#F2F4F6")
+  '(mode-line-inactive           :background "#070D18" :foreground "#9AA6B2"))
+
+(after! solaire-mode
+  (custom-set-faces!
+    '(solaire-default-face        :background "#0D1626" :foreground "#F2F4F6")
+    '(solaire-hl-line-face        :background "#16233A")
+    '(solaire-region-face         :background "#12365E")
+    '(solaire-fringe-face         :background "#0D1626" :foreground "#315B86")
+    '(solaire-line-number-face    :background "#0D1626" :foreground "#315B86")
+    '(solaire-mode-line-face      :background "#0A1120" :foreground "#F2F4F6")
+    '(solaire-mode-line-inactive-face :background "#070D18" :foreground "#9AA6B2")))
+
+(after! treemacs
+  (custom-set-faces!
+    '(treemacs-hl-line-face            :background "#16233A" :extend t)
+    '(treemacs-root-face              :background "#0A1120" :foreground "#9FC3E8" :bold t)
+    '(treemacs-directory-face         :background "#0A1120" :foreground "#A9C8E4")
+    '(treemacs-file-face              :background "#0A1120" :foreground "#F2F4F6")))
 
 ;;; Dashboard ---------------------------------------------------------------
 ;; Points at the pre-resized copy doom.nix generates (see doomBannerWidth
