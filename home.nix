@@ -10,6 +10,7 @@
     # ./home/themes/pink.nix
     ./home/themes/hyprmoni.nix
     # ./home/themes/hyprlain.nix
+    # ./home/themes/hyprdao.nix
 
     ./home/modules/fish/default.nix
     ./home/modules/rg-cli/default.nix

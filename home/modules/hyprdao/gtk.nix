@@ -1,0 +1,131 @@
+{ pkgs, hyprlain, ... }:
+
+let
+  hyprdaoGtkTheme = pkgs.stdenvNoCC.mkDerivation {
+    pname = "hyprdao-gtk-theme";
+    version = "1.0.0";
+    dontUnpack = true;
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p "$out/share/themes/Hyprdao"
+      cp -R ${hyprlain}/src/gtkqtxdg/src/hyprlain/. "$out/share/themes/Hyprdao/"
+      chmod -R u+w "$out/share/themes/Hyprdao"
+
+      find "$out/share/themes/Hyprdao" -type f \
+        \( -name '*.css' -o -name 'index.theme' \) -exec sed -i \
+        -e 's/hyprlain/Hyprdao/gI' \
+        -e 's/#ce7688/#4A7FB5/gI' \
+        -e 's/#050505/#090D12/gI' \
+        -e 's/#000000/#030507/gI' \
+        -e 's/#c0bfbc/#F2F4F6/gI' \
+        -e 's/#f6f5f4/#F2F4F6/gI' \
+        -e 's/#ffffff/#F2F4F6/gI' \
+        -e 's/#3584e4/#4A7FB5/gI' \
+        -e 's/#1c71d8/#1D4E79/gI' \
+        -e 's/#1a5fb4/#315B86/gI' \
+        -e 's/#62a0ea/#9FC3E8/gI' \
+        -e 's/#99c1f1/#F2F4F6/gI' {} +
+
+      runHook postInstall
+    '';
+  };
+
+  hyprdaoIcons = pkgs.stdenvNoCC.mkDerivation {
+    pname = "hyprdao-icons";
+    version = "1.0.0";
+    dontUnpack = true;
+    nativeBuildInputs = [
+      pkgs.gtk3
+      pkgs.librsvg
+    ];
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p "$out/share/icons/Hyprdao-icons"
+      cp -R ${hyprlain}/src/gtkqtxdg/src/hyprlaicons/. "$out/share/icons/Hyprdao-icons/"
+      chmod -R u+w "$out/share/icons/Hyprdao-icons"
+
+      sed -i \
+        -e 's/Hyprlaicons/Hyprdao-icons/g' \
+        -e 's/hyprlaicons/Hyprdao-icons/g' \
+        "$out/share/icons/Hyprdao-icons/index.theme"
+
+      scalable="$out/share/icons/Hyprdao-icons/scalable/mimetypes"
+      small="$out/share/icons/Hyprdao-icons/16x16/mimetypes"
+
+      find "$out/share/icons/Hyprdao-icons" -type f -name '*.svg' -exec sed -i \
+        -e 's/#1a5fb4/#315B86/gI' \
+        -e 's/#204a87/#12365E/gI' \
+        -e 's/#1c71d8/#1D4E79/gI' \
+        -e 's/#3584e4/#4A7FB5/gI' \
+        -e 's/#4a86cf/#4A7FB5/gI' \
+        -e 's/#62a0ea/#9FC3E8/gI' \
+        -e 's/#98c1f1/#F2F4F6/gI' \
+        -e 's/#99c1f1/#F2F4F6/gI' \
+        -e 's/#b3d3f9/#A9C8E4/gI' {} +
+
+      for name in \
+        application-json application-ld+json application-toml application-xml \
+        application-x-yaml application-yaml text-css text-javascript text-markdown \
+        text-plain text-x-csrc text-x-c++src text-x-go text-x-java text-x-lua \
+        text-x-markdown text-x-nix text-x-python text-x-rust text-x-toml \
+        text-x-typescript text-x-yaml text-xml; do
+        ln -sf text-x-generic.svg "$scalable/$name.svg"
+      done
+
+      for name in \
+        application-javascript application-x-executable-script \
+        application-x-shellscript text-x-script.python; do
+        ln -sf text-x-script.svg "$scalable/$name.svg"
+      done
+
+      ln -sf text-html.svg "$scalable/application-xhtml+xml.svg"
+
+      mkdir -p "$small"
+      for svg in "$scalable"/*.svg; do
+        name="$(basename "$svg" .svg)"
+        rsvg-convert -w 16 -h 16 "$svg" -o "$small/$name.png"
+      done
+
+      gtk-update-icon-cache -f "$out/share/icons/Hyprdao-icons"
+      runHook postInstall
+    '';
+  };
+in
+{
+  gtk = {
+    enable = true;
+
+    font = {
+      name = "LXGW WenKai";
+      size = 13;
+      package = pkgs.lxgw-wenkai;
+    };
+
+    theme = {
+      name = "Hyprdao";
+      package = hyprdaoGtkTheme;
+    };
+
+    iconTheme = {
+      name = "Hyprdao-icons";
+      package = hyprdaoIcons;
+    };
+
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+  };
+
+  home.packages = [
+    pkgs.gtk3
+    pkgs.gtk4
+    hyprdaoGtkTheme
+    hyprdaoIcons
+  ];
+}
