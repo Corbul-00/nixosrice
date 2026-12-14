@@ -29,23 +29,24 @@
 ;; opening a file, so the solaire faces are pinned to the same colors.
 ;;
 ;; === EDIT THE BACKGROUND HERE =======================================
-;; Main background (editor + dashboard):  #060D1A
-;; Current-line highlight:                #0D1B30
-;; Sidebar / mode line (a shade darker): #040912
-;; Inactive mode line:                    #03070F
+;; Main background (editor + dashboard):  #030507
+;; Current-line highlight:                #0A1424
+;; Sidebar / mode line (kitty panel):     #090D12
+;; Inactive mode line:                    #05080D
 ;; To tune it yourself, find-and-replace the hex value in this file.
 ;; Every face below (default, fringe, line numbers, solaire, treemacs)
 ;; uses those same four values, so one replace changes the whole room.
-;; Darker still: #040912 as main. Lighter: #0D1626. Pure void: #030507.
+;; This matches kitty.nix: void background, panel sidebar.
+;; Lighter navy: #060D1A as main. Lightest tried: #0D1626.
 ;; ====================================================================
 (custom-set-faces!
-  '(default                     :background "#060D1A" :foreground "#F2F4F6")
+  '(default                     :background "#030507" :foreground "#F2F4F6")
   '(cursor                      :background "#9FC3E8")
   '(region                      :background "#12365E")
-  '(hl-line                     :background "#0D1B30")
-  '(fringe                      :background "#060D1A" :foreground "#315B86")
-  '(line-number                 :background "#060D1A" :foreground "#315B86")
-  '(line-number-current-line    :background "#0D1B30" :foreground "#9FC3E8" :bold t)
+  '(hl-line                     :background "#0A1424")
+  '(fringe                      :background "#030507" :foreground "#315B86")
+  '(line-number                 :background "#030507" :foreground "#315B86")
+  '(line-number-current-line    :background "#0A1424" :foreground "#9FC3E8" :bold t)
   '(vertical-border              :foreground "#315B86")
   '(font-lock-comment-face       :foreground "#9AA6B2" :italic t)
   '(font-lock-keyword-face       :foreground "#4A7FB5" :bold t)
@@ -54,25 +55,32 @@
   '(font-lock-constant-face      :foreground "#A9C8E4")
   '(font-lock-type-face          :foreground "#F2F4F6")
   '(doom-modeline-bar            :background "#9FC3E8")
-  '(mode-line                    :background "#040912" :foreground "#F2F4F6")
-  '(mode-line-inactive           :background "#03070F" :foreground "#9AA6B2"))
+  '(mode-line                    :background "#090D12" :foreground "#F2F4F6")
+  '(mode-line-inactive           :background "#05080D" :foreground "#9AA6B2"))
 
 (after! solaire-mode
   (custom-set-faces!
-    '(solaire-default-face        :background "#060D1A" :foreground "#F2F4F6")
-    '(solaire-hl-line-face        :background "#0D1B30")
+    '(solaire-default-face        :background "#030507" :foreground "#F2F4F6")
+    '(solaire-hl-line-face        :background "#0A1424")
     '(solaire-region-face         :background "#12365E")
-    '(solaire-fringe-face         :background "#060D1A" :foreground "#315B86")
-    '(solaire-line-number-face    :background "#060D1A" :foreground "#315B86")
-    '(solaire-mode-line-face      :background "#040912" :foreground "#F2F4F6")
-    '(solaire-mode-line-inactive-face :background "#03070F" :foreground "#9AA6B2")))
+    '(solaire-fringe-face         :background "#030507" :foreground "#315B86")
+    '(solaire-line-number-face    :background "#030507" :foreground "#315B86")
+    '(solaire-mode-line-face      :background "#090D12" :foreground "#F2F4F6")
+    '(solaire-mode-line-inactive-face :background "#05080D" :foreground "#9AA6B2")))
+
+;; Frame transparency, matching kitty's background_opacity = 0.88.
+;; === EDIT TRANSPARENCY HERE =========================================
+;; 88 = kitty's opacity. Lower is more transparent, 100 is opaque.
+;; ====================================================================
+(add-to-list 'default-frame-alist '(alpha-background . 88))
+(set-frame-parameter nil 'alpha-background 88)
 
 (after! treemacs
   (custom-set-faces!
-    '(treemacs-hl-line-face            :background "#0D1B30" :extend t)
-    '(treemacs-root-face              :background "#040912" :foreground "#9FC3E8" :bold t)
-    '(treemacs-directory-face         :background "#040912" :foreground "#A9C8E4")
-    '(treemacs-file-face              :background "#040912" :foreground "#F2F4F6")))
+    '(treemacs-hl-line-face            :background "#0A1424" :extend t)
+    '(treemacs-root-face              :background "#090D12" :foreground "#9FC3E8" :bold t)
+    '(treemacs-directory-face         :background "#090D12" :foreground "#A9C8E4")
+    '(treemacs-file-face              :background "#090D12" :foreground "#F2F4F6")))
 
 ;;; Dashboard ---------------------------------------------------------------
 ;; Points at the pre-resized copy doom.nix generates (see doomBannerWidth
