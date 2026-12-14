@@ -1,0 +1,8 @@
+[package]
+name = "greatlovefetch"
+version = "0.1.0"
+edition = "2021"
+description = "A random Fang Yuan quote, Chinese over English"
+license = "MIT"
+
+[dependencies]
