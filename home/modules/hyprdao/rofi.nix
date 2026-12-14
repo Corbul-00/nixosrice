@@ -9,9 +9,9 @@
       modes: [drun, run, window];
       combi-modes: [drun, run];
       fixed-num-lines: false;
-      display-drun: "Gu House";
-      display-run: "Refine";
-      display-window: "Apertures";
+      display-drun: "「蛊」 Gu House";
+      display-run: "「炼」 Refine";
+      display-window: "「窍」 Apertures";
       matching: "fuzzy";
       drun-display-format: "{name}";
     }
@@ -25,6 +25,7 @@
       bright: #9FC3E8;
       ink: #F2F4F6;
       mist: #A9C8E4;
+      gray: #596674;
       background-color: transparent;
       text-color: @ink;
       font: "LXGW WenKai 15";
@@ -43,7 +44,7 @@
       border: 1px;
       border-color: @border;
       padding: 8px;
-      background-color: transparent;
+      background-color: @void;
       children: [ inputbar, message, listview ];
       spacing: 8px;
     }
@@ -66,7 +67,7 @@
     entry {
       text-color: @ink;
       placeholder: "Seek a Gu...";
-      placeholder-color: @border;
+      placeholder-color: @gray;
     }
 
     message {
@@ -83,23 +84,44 @@
       fixed-height: false;
       scrollbar: true;
       spacing: 3px;
-      background-color: transparent;
+      background-color: @void;
     }
 
     element {
       padding: 9px;
       spacing: 10px;
       border: 1px;
-      border-color: transparent;
+      border-color: @seal;
       border-radius: 0px;
       background-color: @panel;
       text-color: @ink;
+    }
+
+    /* Rofi's default theme styles element states explicitly, and those
+       state rules beat the generic element rule above. Name every state
+       so no light default background survives. */
+    element normal.normal,
+    element alternate.normal,
+    element normal.urgent,
+    element alternate.urgent,
+    element normal.active,
+    element alternate.active {
+      background-color: @panel;
+      text-color: @ink;
+      border-color: @seal;
     }
 
     element selected.normal {
       border-color: @bright;
       background-color: @accent;
       text-color: @void;
+    }
+
+    element selected.urgent,
+    element selected.active {
+      border-color: @bright;
+      background-color: @seal;
+      text-color: @ink;
     }
 
     element-icon {
