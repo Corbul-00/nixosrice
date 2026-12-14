@@ -27,14 +27,25 @@
 ;; buffers. Doom's solaire-mode normally makes "real" file buffers
 ;; darker than the dashboard/sidebar, which is the shift you see when
 ;; opening a file, so the solaire faces are pinned to the same colors.
+;;
+;; === EDIT THE BACKGROUND HERE =======================================
+;; Main background (editor + dashboard):  #060D1A
+;; Current-line highlight:                #0D1B30
+;; Sidebar / mode line (a shade darker): #040912
+;; Inactive mode line:                    #03070F
+;; To tune it yourself, find-and-replace the hex value in this file.
+;; Every face below (default, fringe, line numbers, solaire, treemacs)
+;; uses those same four values, so one replace changes the whole room.
+;; Darker still: #040912 as main. Lighter: #0D1626. Pure void: #030507.
+;; ====================================================================
 (custom-set-faces!
-  '(default                     :background "#0D1626" :foreground "#F2F4F6")
+  '(default                     :background "#060D1A" :foreground "#F2F4F6")
   '(cursor                      :background "#9FC3E8")
   '(region                      :background "#12365E")
-  '(hl-line                     :background "#16233A")
-  '(fringe                      :background "#0D1626" :foreground "#315B86")
-  '(line-number                 :background "#0D1626" :foreground "#315B86")
-  '(line-number-current-line    :background "#16233A" :foreground "#9FC3E8" :bold t)
+  '(hl-line                     :background "#0D1B30")
+  '(fringe                      :background "#060D1A" :foreground "#315B86")
+  '(line-number                 :background "#060D1A" :foreground "#315B86")
+  '(line-number-current-line    :background "#0D1B30" :foreground "#9FC3E8" :bold t)
   '(vertical-border              :foreground "#315B86")
   '(font-lock-comment-face       :foreground "#9AA6B2" :italic t)
   '(font-lock-keyword-face       :foreground "#4A7FB5" :bold t)
@@ -43,25 +54,25 @@
   '(font-lock-constant-face      :foreground "#A9C8E4")
   '(font-lock-type-face          :foreground "#F2F4F6")
   '(doom-modeline-bar            :background "#9FC3E8")
-  '(mode-line                    :background "#0A1120" :foreground "#F2F4F6")
-  '(mode-line-inactive           :background "#070D18" :foreground "#9AA6B2"))
+  '(mode-line                    :background "#040912" :foreground "#F2F4F6")
+  '(mode-line-inactive           :background "#03070F" :foreground "#9AA6B2"))
 
 (after! solaire-mode
   (custom-set-faces!
-    '(solaire-default-face        :background "#0D1626" :foreground "#F2F4F6")
-    '(solaire-hl-line-face        :background "#16233A")
+    '(solaire-default-face        :background "#060D1A" :foreground "#F2F4F6")
+    '(solaire-hl-line-face        :background "#0D1B30")
     '(solaire-region-face         :background "#12365E")
-    '(solaire-fringe-face         :background "#0D1626" :foreground "#315B86")
-    '(solaire-line-number-face    :background "#0D1626" :foreground "#315B86")
-    '(solaire-mode-line-face      :background "#0A1120" :foreground "#F2F4F6")
-    '(solaire-mode-line-inactive-face :background "#070D18" :foreground "#9AA6B2")))
+    '(solaire-fringe-face         :background "#060D1A" :foreground "#315B86")
+    '(solaire-line-number-face    :background "#060D1A" :foreground "#315B86")
+    '(solaire-mode-line-face      :background "#040912" :foreground "#F2F4F6")
+    '(solaire-mode-line-inactive-face :background "#03070F" :foreground "#9AA6B2")))
 
 (after! treemacs
   (custom-set-faces!
-    '(treemacs-hl-line-face            :background "#16233A" :extend t)
-    '(treemacs-root-face              :background "#0A1120" :foreground "#9FC3E8" :bold t)
-    '(treemacs-directory-face         :background "#0A1120" :foreground "#A9C8E4")
-    '(treemacs-file-face              :background "#0A1120" :foreground "#F2F4F6")))
+    '(treemacs-hl-line-face            :background "#0D1B30" :extend t)
+    '(treemacs-root-face              :background "#040912" :foreground "#9FC3E8" :bold t)
+    '(treemacs-directory-face         :background "#040912" :foreground "#A9C8E4")
+    '(treemacs-file-face              :background "#040912" :foreground "#F2F4F6")))
 
 ;;; Dashboard ---------------------------------------------------------------
 ;; Points at the pre-resized copy doom.nix generates (see doomBannerWidth
