@@ -179,8 +179,9 @@ let
     "modules-center" = [ "niri/window" ];
 
     # Niri workspaces are named "1".."10" and "magic" in
-    # niri.nix; the kanji live here, and magic stays hidden
-    # like Hyprland's special workspace.
+    # niri.nix; the kanji live here. Magic shows as 魔 and
+    # Niri's trailing empty workspace shows as ○, both kept
+    # visible on purpose (Rascal likes how it looks).
     "niri/workspaces" = {
       "all-outputs" = true;
       format = "{icon}";
@@ -198,7 +199,6 @@ let
         magic = "魔";
         default = "○";
       };
-      "ignore-workspaces" = [ "magic" ];
     };
 
     "niri/window" = {

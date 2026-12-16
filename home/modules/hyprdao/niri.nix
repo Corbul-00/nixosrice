@@ -2,6 +2,86 @@
 
 let
   palette = import ./palette.nix;
+
+  # Spawn a window in a direction relative to the focused one.
+  # Niri always opens new windows as a column to the right, so
+  # below/above spawn first, then pull the new window into the
+  # original column and walk it to the exact row requested.
+  # Usage: hyprdao-spawn-directional <below|above|left|right> [cmd...]
+  # With no command it spawns Kitty.
+  spawnDirectional = pkgs.writeShellApplication {
+    name = "hyprdao-spawn-directional";
+    runtimeInputs = with pkgs; [
+      niri
+      jq
+      coreutils
+      kitty
+    ];
+    text = ''
+      direction="$1"
+      shift
+      if [ "$#" -eq 0 ]; then
+        set -- kitty
+      fi
+
+      focused_json="$(niri msg --json focused-window || true)"
+      orig_row="$(printf '%s' "$focused_json" \
+        | jq -r '.layout.pos_in_scrolling_layout[1] // empty')"
+      before_ids="$(niri msg --json windows | jq -c '[.[].id]')"
+
+      "$@" >/dev/null 2>&1 &
+
+      new_id=""
+      for _ in $(seq 1 50); do
+        sleep 0.05
+        new_id="$(niri msg --json windows | jq -r \
+          --argjson before "$before_ids" \
+          '[.[] | select(.id as $id | $before | index($id) | not)]
+           | first | .id // empty')"
+        if [ -n "$new_id" ]; then
+          break
+        fi
+      done
+
+      # Single-instance app or slow start: nothing to place.
+      if [ -z "$new_id" ]; then
+        exit 0
+      fi
+
+      case "$direction" in
+        right)
+          # Niri already opened it to the right.
+          ;;
+        left)
+          niri msg action focus-window --id "$new_id"
+          niri msg action move-column-left
+          ;;
+        below|above)
+          # Floating or no focused window: leave it as spawned.
+          if [ -z "$orig_row" ]; then
+            exit 0
+          fi
+          niri msg action focus-window --id "$new_id"
+          niri msg action consume-or-expel-window-left
+          if [ "$direction" = "below" ]; then
+            target=$((orig_row + 1))
+          else
+            target=$orig_row
+          fi
+          for _ in $(seq 1 30); do
+            row="$(niri msg --json windows | jq -r \
+              --argjson id "$new_id" \
+              '.[] | select(.id == $id)
+               | .layout.pos_in_scrolling_layout[1] // empty')"
+            if [ -z "$row" ] || [ "$row" -le "$target" ]; then
+              break
+            fi
+            niri msg action move-window-up
+          done
+          ;;
+      esac
+    '';
+  };
 in
 {
   # ╔══════════════════════════════════════════════════════════════╗
@@ -56,14 +136,11 @@ in
     // ──────────────────────────────────────────────────────────────
     // OUTPUT
     // ──────────────────────────────────────────────────────────────
-    // Hyprland pins scale 1. After first Niri login, run
-    // `niri msg outputs`, then uncomment and fill in your connector
-    // name (e.g. "eDP-1") so scale can never surprise us again.
-    //
-    // output "eDP-1" {
-    //   mode "1920x1080@60.000"
-    //   scale 1.0
-    // }
+    // Hyprland pins scale 1; pin it here too so scale can
+    // never surprise us again. Mode stays preferred.
+    output "eDP-1" {
+      scale 1.0
+    }
 
 
     // ──────────────────────────────────────────────────────────────
@@ -552,9 +629,29 @@ in
       Super+Home { focus-column-first; }
       Super+End { focus-column-last; }
 
-      // ── Move window: Super+Shift+H/J/K/L and arrows ──────────
-      // H/L move the whole column sideways; J/K move the window
-      // up/down inside its stacked column.
+      // ── Spawn window in a direction (Kitty) ──────────────────
+      // Shift+J/K spawn below/above the current window, inside
+      // its column. Ctrl+Shift+H/L spawn a column left/right.
+
+      Super+Shift+J hotkey-overlay-title="Spawn Kitty Below" {
+        spawn "hyprdao-spawn-directional" "below";
+      }
+
+      Super+Shift+K hotkey-overlay-title="Spawn Kitty Above" {
+        spawn "hyprdao-spawn-directional" "above";
+      }
+
+      Super+Ctrl+Shift+H hotkey-overlay-title="Spawn Kitty Left" {
+        spawn "hyprdao-spawn-directional" "left";
+      }
+
+      Super+Ctrl+Shift+L hotkey-overlay-title="Spawn Kitty Right" {
+        spawn "hyprdao-spawn-directional" "right";
+      }
+
+      // ── Move window: Super+Shift+H/L, Super+Ctrl+H/J/K/L ─────
+      // H/L move the whole column sideways; Ctrl+J/K move the
+      // window up/down inside its stacked column.
 
       Super+Shift+H hotkey-overlay-title="Move Column Left" {
         move-column-left;
@@ -564,11 +661,14 @@ in
         move-column-right;
       }
 
-      Super+Shift+J hotkey-overlay-title="Move Window Down" {
+      Super+Ctrl+H { move-column-left; }
+      Super+Ctrl+L { move-column-right; }
+
+      Super+Ctrl+J hotkey-overlay-title="Move Window Down" {
         move-window-down;
       }
 
-      Super+Shift+K hotkey-overlay-title="Move Window Up" {
+      Super+Ctrl+K hotkey-overlay-title="Move Window Up" {
         move-window-up;
       }
 
@@ -740,5 +840,6 @@ in
     swww
     wl-clipboard
     polkit_gnome
+    spawnDirectional
   ];
 }
