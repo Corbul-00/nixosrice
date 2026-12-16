@@ -177,9 +177,17 @@ in
       gtk-application-prefer-dark-theme = 1;
     };
 
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
+    gtk4 = {
+      # Pin the theme; 26.11 default drops gtk4.theme to null.
+      theme = {
+        name = "Hyprdao";
+        package = hyprdaoGtkTheme;
+      };
+      extraConfig = {
+        gtk-application-prefer-dark-theme = 1;
+      };
     };
+
   };
 
   home.packages = [

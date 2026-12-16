@@ -1,8 +1,14 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 {
   programs.yazi = {
     enable = true;
-    # No theme set — uses yazi's built-in defaults
-    # (blue folders, default colors, stock appearance)
+    # Pin the legacy wrapper name; 26.11 changes the default to "y".
+    shellWrapperName = "yy";
+    # No theme set here — the active profile sets its own palette.
   };
 }
