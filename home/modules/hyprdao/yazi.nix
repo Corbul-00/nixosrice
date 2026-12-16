@@ -19,13 +19,17 @@ in
   # changes while Hyprdao is the selected profile.
   programs.yazi.theme = {
     mgr = {
-      cwd = { fg = bright; };
+      cwd = {
+        fg = bright;
+      };
       hovered = {
-        fg = void;
-        bg = accent;
+        fg = ink;
+        bg = seal;
         bold = true;
       };
-      preview_hovered = { underline = true; };
+      preview_hovered = {
+        underline = true;
+      };
       find_keyword = {
         fg = bright;
         bold = true;
@@ -70,7 +74,9 @@ in
         bg = bright;
       };
       border_symbol = "│";
-      border_style = { fg = border; };
+      border_style = {
+        fg = border;
+      };
       syntect_theme = "";
     };
 
@@ -137,11 +143,21 @@ in
         open = "";
         close = "";
       };
-      perm_sep = { fg = border; };
-      perm_type = { fg = accent; };
-      perm_read = { fg = ink; };
-      perm_write = { fg = bright; };
-      perm_exec = { fg = mist; };
+      perm_sep = {
+        fg = border;
+      };
+      perm_type = {
+        fg = accent;
+      };
+      perm_read = {
+        fg = ink;
+      };
+      perm_write = {
+        fg = bright;
+      };
+      perm_exec = {
+        fg = mist;
+      };
       progress_label = {
         fg = ink;
         bold = true;
@@ -158,19 +174,37 @@ in
 
     which = {
       cols = 3;
-      mask = { bg = void; };
-      cand = { fg = bright; };
-      rest = { fg = border; };
-      desc = { fg = ink; };
+      mask = {
+        bg = void;
+      };
+      cand = {
+        fg = bright;
+      };
+      rest = {
+        fg = border;
+      };
+      desc = {
+        fg = ink;
+      };
       separator = "  ";
-      separator_style = { fg = seal; };
+      separator_style = {
+        fg = seal;
+      };
     };
 
     confirm = {
-      border = { fg = bright; };
-      title = { fg = ink; };
-      content = { fg = ink; };
-      list = { fg = accent; };
+      border = {
+        fg = bright;
+      };
+      title = {
+        fg = ink;
+      };
+      content = {
+        fg = ink;
+      };
+      list = {
+        fg = accent;
+      };
       btn_yes = {
         fg = void;
         bg = accent;
@@ -180,13 +214,22 @@ in
         fg = ink;
         bg = seal;
       };
-      btn_labels = [ "  [Y]es  " "  (N)o  " ];
+      btn_labels = [
+        "  [Y]es  "
+        "  (N)o  "
+      ];
     };
 
     spot = {
-      border = { fg = bright; };
-      title = { fg = ink; };
-      tbl_col = { fg = accent; };
+      border = {
+        fg = bright;
+      };
+      title = {
+        fg = ink;
+      };
+      tbl_col = {
+        fg = accent;
+      };
       tbl_cell = {
         fg = ink;
         bg = seal;
@@ -194,28 +237,44 @@ in
     };
 
     notify = {
-      title_info = { fg = accent; };
-      title_warn = { fg = mist; };
-      title_error = { fg = bright; };
+      title_info = {
+        fg = accent;
+      };
+      title_warn = {
+        fg = mist;
+      };
+      title_error = {
+        fg = bright;
+      };
       icon_info = "";
       icon_warn = "";
       icon_error = "";
     };
 
     pick = {
-      border = { fg = bright; };
+      border = {
+        fg = bright;
+      };
       active = {
         fg = void;
         bg = accent;
         bold = true;
       };
-      inactive = { fg = ink; };
+      inactive = {
+        fg = ink;
+      };
     };
 
     input = {
-      border = { fg = bright; };
-      title = { fg = ink; };
-      value = { fg = ink; };
+      border = {
+        fg = bright;
+      };
+      title = {
+        fg = ink;
+      };
+      value = {
+        fg = ink;
+      };
       selected = {
         fg = void;
         bg = accent;
@@ -223,21 +282,29 @@ in
     };
 
     cmp = {
-      border = { fg = bright; };
+      border = {
+        fg = bright;
+      };
       active = {
         fg = void;
         bg = accent;
         bold = true;
       };
-      inactive = { fg = ink; };
+      inactive = {
+        fg = ink;
+      };
       icon_file = "";
       icon_folder = "";
       icon_command = "";
     };
 
     tasks = {
-      border = { fg = bright; };
-      title = { fg = ink; };
+      border = {
+        fg = bright;
+      };
+      title = {
+        fg = ink;
+      };
       hovered = {
         fg = bright;
         underline = true;
@@ -245,9 +312,15 @@ in
     };
 
     help = {
-      on = { fg = bright; };
-      run = { fg = accent; };
-      desc = { fg = ink; };
+      on = {
+        fg = bright;
+      };
+      run = {
+        fg = accent;
+      };
+      desc = {
+        fg = ink;
+      };
       hovered = {
         fg = void;
         bg = accent;
@@ -287,8 +360,8 @@ in
       {
         url = "*";
         is = "orphan";
-        fg = void;
-        bg = bright;
+        fg = mist;
+        bg = panel;
       }
       {
         url = "*";
