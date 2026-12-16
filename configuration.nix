@@ -196,6 +196,7 @@
     kanjidraw
     rclone
     python3
+    stoat-desktop
   ];
 
   #HYPRLAND_SDDM .
