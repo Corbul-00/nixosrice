@@ -203,7 +203,7 @@
     enable = true;
     withUWSM = true;
   };
-  #programs.niri.enable = true;
+  programs.niri.enable = true;
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -221,9 +221,23 @@
 
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gnome
+      xdg-desktop-portal-gtk
+    ];
+    config = {
+      common.default = [ "gtk" ];
+      hyprland.default = [
+        "hyprland"
+        "gtk"
+      ];
+      niri.default = [
+        "gnome"
+        "gtk"
+      ];
+    };
   };
-
   #Thunar
 
   # Habilita o programa e sua integração no sistema

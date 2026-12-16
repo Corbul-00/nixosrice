@@ -1,17 +1,28 @@
 { pkgs, ... }:
 
+let
+  palette = import ./palette.nix;
+in
 {
   # ╔══════════════════════════════════════════════════════════════╗
   # ║                     HYPRDAO × NIRI                         ║
-  # ║                    Niri 25.11                              ║
+  # ║        Demonic Seal, scrollable-tiling edition             ║
   # ╚══════════════════════════════════════════════════════════════╝
   #
-  # Niri is completely independent from hyprland.nix.
+  # Independent from hyprland.nix: Hyprland stays installed and
+  # selectable at login while Niri is tested. No niri-flake input,
+  # so a NixOS release upgrade has one less thing to break.
   #
-  # This configuration intentionally uses only Niri 25.11-compatible
-  # functionality.
-  #
-  # Hyprland remains untouched and can still be selected normally.
+  # Visual parity notes vs hyprland.nix:
+  #   gaps_in 4 / gaps_out 8   -> gaps 8 (same edge, same spacing)
+  #   border 2, gradient       -> border 2, same gradient, 45deg
+  #   active_opacity 0.96      -> focused opacity 0.96
+  #   inactive_opacity 0.78    -> unfocused opacity 0.78
+  #   rounding 0               -> geometry-corner-radius 0
+  #   shadow seal-blue         -> same colors below
+  # Not available in Niri 25.11: background blur and dim_inactive.
+  # Blur landed upstream in 26.04; a ready-to-enable rule is
+  # commented at the bottom of the window-rules section.
 
   xdg.configFile."niri/config.kdl".text = ''
 
@@ -20,21 +31,39 @@
     // ──────────────────────────────────────────────────────────────
 
     environment {
-      XCURSOR_SIZE "24"
-      HYPRCURSOR_SIZE "24"
+      XCURSOR_THEME "Hakurei-Reimu"
+      XCURSOR_SIZE "28"
+      HYPRCURSOR_SIZE "28"
       XFT_DPI "150"
 
       QT_QPA_PLATFORM "wayland"
+      MOZ_ENABLE_WAYLAND "1"
+      NIXOS_OZONE_WL "1"
+      ELECTRON_OZONE_PLATFORM_HINT "auto"
     }
 
 
     // ──────────────────────────────────────────────────────────────
-    // CURSOR
+    // CURSOR (matches dao-cursor.nix: Hakurei-Reimu, size 28)
     // ──────────────────────────────────────────────────────────────
 
     cursor {
-      xcursor-size 24
+      xcursor-theme "Hakurei-Reimu"
+      xcursor-size 28
     }
+
+
+    // ──────────────────────────────────────────────────────────────
+    // OUTPUT
+    // ──────────────────────────────────────────────────────────────
+    // Hyprland pins scale 1. After first Niri login, run
+    // `niri msg outputs`, then uncomment and fill in your connector
+    // name (e.g. "eDP-1") so scale can never surprise us again.
+    //
+    // output "eDP-1" {
+    //   mode "1920x1080@60.000"
+    //   scale 1.0
+    // }
 
 
     // ──────────────────────────────────────────────────────────────
@@ -47,6 +76,7 @@
         xkb {
           layout "br"
         }
+        numlock
       }
 
       mouse {
@@ -61,9 +91,12 @@
         accel-profile "adaptive"
         scroll-method "two-finger"
         click-method "clickfinger"
+        // No natural-scroll line: off, same as Hyprland.
       }
 
-      focus-follows-mouse
+      // Focus follows the mouse, but the strip may only scroll a
+      // little because of it, so windows never jump away.
+      focus-follows-mouse max-scroll-amount="10%"
     }
 
 
@@ -73,79 +106,87 @@
 
     layout {
 
-      // Hyprdao-style spacing.
-      gaps 6
+      // Hyprland gaps_in 4 + gaps_out 8 == Niri gaps 8.
+      gaps 8
 
       center-focused-column "on-overflow"
+      always-center-single-column
 
-      // We use the persistent border instead of Niri's focus ring.
+      // Persistent border instead of the focus ring, like Hyprland.
       focus-ring {
         off
       }
 
-      // Hyprdao deep-blue border.
       border {
         on
         width 2
-
-        active-color "#9FC3E8"
-        inactive-color "#315B86bb"
-        urgent-color "#9FC3E8"
+        active-gradient from="${palette.border}" to="${palette.bright}" angle=45 relative-to="window"
+        inactive-color "${palette.gray}88"
+        urgent-color "${palette.bright}"
       }
 
-      // Hyprdao seal-blue shadow.
       shadow {
         on
-
         softness 18
         spread 4
-
         offset x=0 y=5
-
         draw-behind-window true
-
-        color "#12365Ecc"
+        color "${palette.seal}cc"
         inactive-color "#00000099"
       }
 
-      // IMPORTANT:
-      // New windows start at 75% of the output width.
-      //
-      // This is intentionally larger than the previous 50%.
+      tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        gap 4
+        width 4
+        length total-proportion=0.5
+        position "right"
+        gaps-between-tabs 2
+        corner-radius 0
+        active-color "${palette.bright}"
+        inactive-color "${palette.border}"
+        urgent-color "${palette.mist}"
+      }
+
+      insert-hint {
+        color "${palette.accent}80"
+      }
+
+      // New windows open at 80% of the output width.
       default-column-width {
-        proportion 0.75
+        proportion 0.80
       }
 
       preset-column-widths {
         proportion 0.33333
         proportion 0.5
-        proportion 0.75
+        proportion 0.66667
+        proportion 0.80
+        proportion 0.95
       }
 
-      background-color "#030507"
+      preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+      }
+
+      background-color "${palette.void}"
     }
 
 
     // ──────────────────────────────────────────────────────────────
     // STARTUP
     // ──────────────────────────────────────────────────────────────
+    // Waybar and Dunst are systemd user services; do not spawn
+    // them here or they will run twice.
 
-    // Restore Hyprdao wallpaper.
     spawn-at-startup "swww-daemon"
-
     spawn-at-startup "hyprdao-wallpapers" "--restore"
-
-    // NetworkManager tray.
     spawn-at-startup "nm-applet"
-
-    // IMPORTANT:
-    // Waybar is handled separately below.
-    //
-    // Do NOT use:
-    //
-    // spawn-at-startup "waybar"
-    //
-    // here, because your existing Waybar is managed by systemd.
+    spawn-at-startup "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
 
 
     // ──────────────────────────────────────────────────────────────
@@ -156,7 +197,7 @@
 
 
     // ──────────────────────────────────────────────────────────────
-    // ANIMATIONS
+    // ANIMATIONS (Hyprland daoEase, translated to springs)
     // ──────────────────────────────────────────────────────────────
 
     animations {
@@ -166,18 +207,26 @@
       }
 
       horizontal-view-movement {
-        duration-ms 120
+        duration-ms 140
         curve "ease-out-expo"
       }
 
       window-open {
-        duration-ms 170
+        duration-ms 180
         curve "ease-out-expo"
       }
 
       window-close {
-        duration-ms 130
+        duration-ms 140
         curve "ease-out-quad"
+      }
+
+      window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+      }
+
+      window-resize {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
       }
 
       recent-windows-close {
@@ -196,26 +245,69 @@
 
 
     // ──────────────────────────────────────────────────────────────
-    // WINDOW APPEARANCE
+    // WINDOW RULES
     // ──────────────────────────────────────────────────────────────
 
-    // Inactive windows.
-    window-rule {
-      match is-focused=false
-      opacity 0.72
-    }
-
-    // Focused windows.
-    window-rule {
-      match is-focused=true
-      opacity 0.94
-    }
-
-    // Keep the square Hyprdao appearance.
+    // Square Hyprdao corners everywhere.
     window-rule {
       geometry-corner-radius 0
       clip-to-geometry true
     }
+
+    // Transparency exactly like Hyprland: 0.96 / 0.78.
+    // If unfocused windows feel too bright without dim_inactive,
+    // lower the second value toward 0.72.
+    window-rule {
+      match is-focused=true
+      opacity 0.96
+    }
+
+    window-rule {
+      match is-focused=false
+      opacity 0.78
+    }
+
+    // Dialogs and small tools float instead of taking a column.
+    window-rule {
+      match app-id="^pavucontrol$"
+      match app-id="^org\\.pulseaudio\\.pavucontrol$"
+      match app-id="^nm-connection-editor$"
+      match app-id="^blueman-manager$"
+      match app-id="^org\\.gnome\\.Calculator$"
+      open-floating true
+    }
+
+    // Picture-in-picture floats.
+    window-rule {
+      match title="^Picture-in-Picture$"
+      open-floating true
+    }
+
+    // Steam's main window tiles; its popups float.
+    window-rule {
+      match app-id="^steam$"
+      exclude title="^Steam$"
+      open-floating true
+    }
+
+    // Games open fullscreen.
+    window-rule {
+      match app-id="^steam_app_"
+      open-fullscreen true
+    }
+
+    // Keep KeePassXC out of screencasts.
+    window-rule {
+      match app-id="^org\\.keepassxc\\.KeePassXC$"
+      block-out-from "screencast"
+    }
+
+    // BLUR, after upgrading past Niri 26.04, uncomment:
+    // window-rule {
+    //   background-effect {
+    //     blur true
+    //   }
+    // }
 
 
     // ──────────────────────────────────────────────────────────────
@@ -234,7 +326,7 @@
 
 
     // ──────────────────────────────────────────────────────────────
-    // WORKSPACES
+    // WORKSPACES (Waybar shows 一 二 三 ... 十, magic hidden)
     // ──────────────────────────────────────────────────────────────
 
     workspace "1"
@@ -247,20 +339,63 @@
     workspace "8"
     workspace "9"
     workspace "10"
-
-    // Hyprland special:magic equivalent.
     workspace "magic"
+
+
+    // ──────────────────────────────────────────────────────────────
+    // OVERVIEW / RECENT WINDOWS / HOTKEY OVERLAY
+    // ──────────────────────────────────────────────────────────────
+
+    overview {
+      zoom 0.55
+      backdrop-color "${palette.void}"
+
+      workspace-shadow {
+        softness 28
+        spread 6
+        offset x=0 y=8
+        color "${palette.seal}aa"
+      }
+    }
+
+    recent-windows {
+      debounce-ms 750
+      open-delay-ms 150
+
+      highlight {
+        active-color "${palette.accent}"
+        urgent-color "${palette.bright}"
+        padding 30
+        corner-radius 0
+      }
+
+      previews {
+        max-height 480
+        max-scale 0.5
+      }
+
+      binds {
+        Alt+Tab { next-window; }
+        Alt+Shift+Tab { previous-window; }
+      }
+    }
+
+    hotkey-overlay {
+      skip-at-startup
+    }
+
+    prefer-no-csd
 
 
     // ──────────────────────────────────────────────────────────────
     // KEYBINDS
     // ──────────────────────────────────────────────────────────────
+    // Every Hyprland bind keeps its key. Niri-native binds are
+    // added around them, never instead of them.
 
     binds {
 
-      // ────────────────────────────────────────────────────────────
-      // APPLICATIONS
-      // ────────────────────────────────────────────────────────────
+      // ── Applications (same as Hyprland) ──────────────────────
 
       Super+Q hotkey-overlay-title="Terminal: Kitty" {
         spawn "kitty";
@@ -282,10 +417,11 @@
         spawn "hyprdao-power";
       }
 
+      Super+Alt+L hotkey-overlay-title="Lock: Seal Aperture" {
+        spawn "hyprlock";
+      }
 
-      // ────────────────────────────────────────────────────────────
-      // EXIT
-      // ────────────────────────────────────────────────────────────
+      // ── Exit (same as Hyprland, plus Shift+E) ───────────────
 
       Super+M hotkey-overlay-title="Exit Niri" {
         quit;
@@ -295,172 +431,217 @@
         quit;
       }
 
+      // ── Maximize / fullscreen / floating ─────────────────────
 
-      // ────────────────────────────────────────────────────────────
-      // FLOATING
-      // ────────────────────────────────────────────────────────────
+      Super+Shift+Q hotkey-overlay-title="Maximize Window" {
+        maximize-column;
+      }
+
+      Super+Shift+F hotkey-overlay-title="Fullscreen Window" {
+        fullscreen-window;
+      }
 
       Super+F hotkey-overlay-title="Toggle Floating" {
         toggle-window-floating;
       }
 
+      Super+Space hotkey-overlay-title="Switch Floating / Tiling Focus" {
+        switch-focus-between-floating-and-tiling;
+      }
 
-      // ────────────────────────────────────────────────────────────
-      // COLUMN MANAGEMENT
-      // ────────────────────────────────────────────────────────────
+      // ── Resize: Super+Shift+Plus / Minus (aliases included) ──
+
+      Super+Shift+Equal hotkey-overlay-title="Widen Column" {
+        set-column-width "+10%";
+      }
+
+      Super+Shift+Plus {
+        set-column-width "+10%";
+      }
+
+      Super+Equal {
+        set-column-width "+10%";
+      }
+
+      Super+Shift+Minus hotkey-overlay-title="Narrow Column" {
+        set-column-width "-10%";
+      }
+
+      Super+Shift+Underscore {
+        set-column-width "-10%";
+      }
+
+      Super+Minus {
+        set-column-width "-10%";
+      }
+
+      Super+Alt+Equal hotkey-overlay-title="Taller Window" {
+        set-window-height "+10%";
+      }
+
+      Super+Alt+Minus hotkey-overlay-title="Shorter Window" {
+        set-window-height "-10%";
+      }
+
+      // Preset widths: 1/3, 1/2, 2/3, 80%, 95%.
+      Super+Ctrl+R hotkey-overlay-title="Cycle Column Width" {
+        switch-preset-column-width;
+      }
+
+      Super+Ctrl+Shift+R hotkey-overlay-title="Cycle Column Width Back" {
+        switch-preset-column-width-back;
+      }
+
+      Super+Alt+R hotkey-overlay-title="Cycle Window Height" {
+        switch-preset-window-height;
+      }
+
+      Super+Ctrl+Alt+R hotkey-overlay-title="Reset Window Height" {
+        reset-window-height;
+      }
+
+      Super+G hotkey-overlay-title="Center Column" {
+        center-column;
+      }
+
+      Super+Ctrl+G hotkey-overlay-title="Center Visible Columns" {
+        center-visible-columns;
+      }
+
+      // ── Column stacking (P/D keep their Hyprland keys) ───────
 
       Super+P hotkey-overlay-title="Consume / Expel Window Left" {
         consume-or-expel-window-left;
+      }
+
+      Super+Ctrl+P hotkey-overlay-title="Consume / Expel Window Right" {
+        consume-or-expel-window-right;
+      }
+
+      Super+BracketLeft {
+        consume-or-expel-window-left;
+      }
+
+      Super+BracketRight {
+        consume-or-expel-window-right;
+      }
+
+      Super+Comma hotkey-overlay-title="Consume Window Into Column" {
+        consume-window-into-column;
+      }
+
+      Super+Period hotkey-overlay-title="Expel Window From Column" {
+        expel-window-from-column;
       }
 
       Super+D hotkey-overlay-title="Toggle Tabbed Column" {
         toggle-column-tabbed-display;
       }
 
+      // ── Focus (same as Hyprland) ─────────────────────────────
 
-      // ────────────────────────────────────────────────────────────
-      // FOCUS
-      // ────────────────────────────────────────────────────────────
+      Super+Left { focus-column-left; }
+      Super+Right { focus-column-right; }
+      Super+Up { focus-window-up; }
+      Super+Down { focus-window-down; }
+      Super+H { focus-column-left; }
+      Super+L { focus-column-right; }
+      Super+J { focus-window-down; }
+      Super+K { focus-window-up; }
 
-      Super+Left {
-        focus-column-left;
+      Super+Home { focus-column-first; }
+      Super+End { focus-column-last; }
+
+      // ── Move window: Super+Shift+H/J/K/L and arrows ──────────
+      // H/L move the whole column sideways; J/K move the window
+      // up/down inside its stacked column.
+
+      Super+Shift+H hotkey-overlay-title="Move Column Left" {
+        move-column-left;
       }
 
-      Super+Right {
-        focus-column-right;
+      Super+Shift+L hotkey-overlay-title="Move Column Right" {
+        move-column-right;
       }
 
-      Super+Up {
-        focus-window-up;
+      Super+Shift+J hotkey-overlay-title="Move Window Down" {
+        move-window-down;
       }
 
-      Super+Down {
-        focus-window-down;
+      Super+Shift+K hotkey-overlay-title="Move Window Up" {
+        move-window-up;
       }
 
-      Super+H {
-        focus-column-left;
-      }
+      Super+Shift+Left { move-column-left; }
+      Super+Shift+Right { move-column-right; }
+      Super+Shift+Down { move-window-down; }
+      Super+Shift+Up { move-window-up; }
 
-      Super+L {
-        focus-column-right;
-      }
+      Super+Ctrl+Home { move-column-to-first; }
+      Super+Ctrl+End { move-column-to-last; }
 
-      Super+J {
-        focus-window-down;
-      }
+      // ── Workspaces (same numbers as Hyprland) ────────────────
 
-      Super+K {
-        focus-window-up;
-      }
+      Super+1 { focus-workspace "1"; }
+      Super+2 { focus-workspace "2"; }
+      Super+3 { focus-workspace "3"; }
+      Super+4 { focus-workspace "4"; }
+      Super+5 { focus-workspace "5"; }
+      Super+6 { focus-workspace "6"; }
+      Super+7 { focus-workspace "7"; }
+      Super+8 { focus-workspace "8"; }
+      Super+9 { focus-workspace "9"; }
+      Super+0 { focus-workspace "10"; }
 
+      Super+Shift+1 { move-column-to-workspace "1"; }
+      Super+Shift+2 { move-column-to-workspace "2"; }
+      Super+Shift+3 { move-column-to-workspace "3"; }
+      Super+Shift+4 { move-column-to-workspace "4"; }
+      Super+Shift+5 { move-column-to-workspace "5"; }
+      Super+Shift+6 { move-column-to-workspace "6"; }
+      Super+Shift+7 { move-column-to-workspace "7"; }
+      Super+Shift+8 { move-column-to-workspace "8"; }
+      Super+Shift+9 { move-column-to-workspace "9"; }
+      Super+Shift+0 { move-column-to-workspace "10"; }
 
-      // ────────────────────────────────────────────────────────────
-      // WORKSPACES
-      // ────────────────────────────────────────────────────────────
+      // Move only the window, not its whole column.
+      Super+Ctrl+1 { move-window-to-workspace "1"; }
+      Super+Ctrl+2 { move-window-to-workspace "2"; }
+      Super+Ctrl+3 { move-window-to-workspace "3"; }
+      Super+Ctrl+4 { move-window-to-workspace "4"; }
+      Super+Ctrl+5 { move-window-to-workspace "5"; }
+      Super+Ctrl+6 { move-window-to-workspace "6"; }
+      Super+Ctrl+7 { move-window-to-workspace "7"; }
+      Super+Ctrl+8 { move-window-to-workspace "8"; }
+      Super+Ctrl+9 { move-window-to-workspace "9"; }
+      Super+Ctrl+0 { move-window-to-workspace "10"; }
 
-      Super+1 {
-        focus-workspace "1";
-      }
-
-      Super+2 {
-        focus-workspace "2";
-      }
-
-      Super+3 {
-        focus-workspace "3";
-      }
-
-      Super+4 {
-        focus-workspace "4";
-      }
-
-      Super+5 {
-        focus-workspace "5";
-      }
-
-      Super+6 {
-        focus-workspace "6";
-      }
-
-      Super+7 {
-        focus-workspace "7";
-      }
-
-      Super+8 {
-        focus-workspace "8";
-      }
-
-      Super+9 {
-        focus-workspace "9";
-      }
-
-      Super+0 {
-        focus-workspace "10";
-      }
-
-
-      // ────────────────────────────────────────────────────────────
-      // MOVE COLUMN TO WORKSPACE
-      // ────────────────────────────────────────────────────────────
-
-      Super+Shift+1 {
-        move-column-to-workspace "1";
-      }
-
-      Super+Shift+2 {
-        move-column-to-workspace "2";
-      }
-
-      Super+Shift+3 {
-        move-column-to-workspace "3";
-      }
-
-      Super+Shift+4 {
-        move-column-to-workspace "4";
-      }
-
-      Super+Shift+5 {
-        move-column-to-workspace "5";
-      }
-
-      Super+Shift+6 {
-        move-column-to-workspace "6";
-      }
-
-      Super+Shift+7 {
-        move-column-to-workspace "7";
-      }
-
-      Super+Shift+8 {
-        move-column-to-workspace "8";
-      }
-
-      Super+Shift+9 {
-        move-column-to-workspace "9";
-      }
-
-      Super+Shift+0 {
-        move-column-to-workspace "10";
-      }
-
-
-      // ────────────────────────────────────────────────────────────
-      // MAGIC WORKSPACE
-      // ────────────────────────────────────────────────────────────
+      // ── Magic workspace (Hyprland special:magic) ─────────────
 
       Super+S hotkey-overlay-title="Focus Magic Workspace" {
         focus-workspace "magic";
       }
 
-      Super+Shift+S hotkey-overlay-title="Move Column to Magic Workspace" {
+      Super+Shift+S hotkey-overlay-title="Move Column to Magic" {
         move-column-to-workspace "magic";
       }
 
+      // ── Workspace travel ─────────────────────────────────────
 
-      // ────────────────────────────────────────────────────────────
-      // WORKSPACE SCROLLING
-      // ────────────────────────────────────────────────────────────
+      Super+U hotkey-overlay-title="Workspace Down" {
+        focus-workspace-down;
+      }
+
+      Super+I hotkey-overlay-title="Workspace Up" {
+        focus-workspace-up;
+      }
+
+      Super+Ctrl+U { move-column-to-workspace-down; }
+      Super+Ctrl+I { move-column-to-workspace-up; }
+      Super+Shift+U { move-workspace-down; }
+      Super+Shift+I { move-workspace-up; }
+
+      Super+Tab { focus-workspace-previous; }
 
       Super+WheelScrollDown cooldown-ms=150 {
         focus-workspace-down;
@@ -470,11 +651,6 @@
         focus-workspace-up;
       }
 
-
-      // ────────────────────────────────────────────────────────────
-      // COLUMN SCROLLING
-      // ────────────────────────────────────────────────────────────
-
       Super+WheelScrollRight cooldown-ms=100 {
         focus-column-right;
       }
@@ -483,10 +659,21 @@
         focus-column-left;
       }
 
+      // ── Overview and help ────────────────────────────────────
 
-      // ────────────────────────────────────────────────────────────
-      // VOLUME
-      // ────────────────────────────────────────────────────────────
+      Super+O repeat=false hotkey-overlay-title="Niri Overview" {
+        toggle-overview;
+      }
+
+      Super+Shift+Slash hotkey-overlay-title="Show Hotkeys" {
+        show-hotkey-overlay;
+      }
+
+      Super+Escape allow-inhibiting=false {
+        toggle-keyboard-shortcuts-inhibit;
+      }
+
+      // ── Volume / brightness / media (same as Hyprland) ───────
 
       XF86AudioRaiseVolume allow-when-locked=true {
         spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+";
@@ -504,11 +691,6 @@
         spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle";
       }
 
-
-      // ────────────────────────────────────────────────────────────
-      // BRIGHTNESS
-      // ────────────────────────────────────────────────────────────
-
       XF86MonBrightnessUp allow-when-locked=true {
         spawn "brightnessctl" "-e4" "-n2" "set" "5%+";
       }
@@ -516,11 +698,6 @@
       XF86MonBrightnessDown allow-when-locked=true {
         spawn "brightnessctl" "-e4" "-n2" "set" "5%-";
       }
-
-
-      // ────────────────────────────────────────────────────────────
-      // MEDIA
-      // ────────────────────────────────────────────────────────────
 
       XF86AudioNext allow-when-locked=true {
         spawn "playerctl" "next";
@@ -538,31 +715,15 @@
         spawn "playerctl" "play-pause";
       }
 
+      // ── Screenshots (Niri built-in UI) ───────────────────────
 
-      // ────────────────────────────────────────────────────────────
-      // SCREENSHOTS
-      // ────────────────────────────────────────────────────────────
+      Super+Print { screenshot-window; }
+      Super+Shift+Print { screenshot; }
+      Super+Alt+Print { screenshot; }
+      Print { screenshot-screen; }
+      Super+Ctrl+Print { screenshot-screen; }
 
-      Super+Print {
-        screenshot-window;
-      }
-
-      Super+Shift+Print {
-        screenshot;
-      }
-
-      Print {
-        screenshot-screen;
-      }
-
-      Super+Ctrl+Print {
-        screenshot-screen;
-      }
-
-
-      // ────────────────────────────────────────────────────────────
-      // WALLPAPER
-      // ────────────────────────────────────────────────────────────
+      // ── Wallpaper (same as Hyprland) ─────────────────────────
 
       Super+W {
         spawn "waypaper";
@@ -571,76 +732,13 @@
       Super+Shift+W {
         spawn "hyprdao-wallpapers";
       }
-
-
-      // ────────────────────────────────────────────────────────────
-      // OVERVIEW
-      // ────────────────────────────────────────────────────────────
-
-      Super+O repeat=false hotkey-overlay-title="Niri Overview" {
-        toggle-overview;
-      }
-
-
-      // ────────────────────────────────────────────────────────────
-      // KEYBOARD INHIBITION
-      // ────────────────────────────────────────────────────────────
-
-      Super+Escape allow-inhibiting=false {
-        toggle-keyboard-shortcuts-inhibit;
-      }
-
-
-      // ────────────────────────────────────────────────────────────
-      // PREVIOUS WORKSPACE
-      // ────────────────────────────────────────────────────────────
-
-      Super+Tab {
-        focus-workspace-previous;
-      }
     }
-
-
-    // ──────────────────────────────────────────────────────────────
-    // OVERVIEW
-    // ──────────────────────────────────────────────────────────────
-
-    overview {
-      zoom 0.55
-      backdrop-color "#030507"
-
-      workspace-shadow {
-        softness 28
-        spread 6
-        offset x=0 y=8
-        color "#12365Eaa"
-      }
-    }
-
-
-    // ──────────────────────────────────────────────────────────────
-    // HOTKEY OVERLAY
-    // ──────────────────────────────────────────────────────────────
-
-    hotkey-overlay {
-      skip-at-startup
-    }
-
-
-    // ──────────────────────────────────────────────────────────────
-    // CLIENT-SIDE DECORATIONS
-    // ──────────────────────────────────────────────────────────────
-
-    prefer-no-csd
-
   '';
-
-  # ───────────────────────────────────────────────────────────────
-  # NIRI PACKAGES
-  # ───────────────────────────────────────────────────────────────
 
   home.packages = with pkgs; [
     xwayland-satellite
     swww
+    wl-clipboard
+    polkit_gnome
   ];
 }
