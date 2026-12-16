@@ -285,23 +285,23 @@ in
         fg = ink;
       }
       {
-        name = "*";
+        url = "*";
         is = "orphan";
         fg = void;
         bg = bright;
       }
       {
-        name = "*";
+        url = "*";
         is = "exec";
         fg = bright;
         bold = true;
       }
       {
-        name = "*";
+        url = "*";
         fg = ink;
       }
       {
-        name = "*/";
+        url = "*/";
         fg = accent;
       }
     ];
