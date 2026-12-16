@@ -8,7 +8,7 @@ let
       coreutils
       findutils
       gnugrep
-      swww
+      awww
       waypaper
     ];
 
@@ -25,14 +25,14 @@ let
       state_file="$state_dir/hyprdao.ini"
       mkdir -p "$state_dir" "$wallpaper_dir"
 
-      wait_for_swww() {
+      wait_for_awww() {
         for _ in $(seq 1 30); do
-          if swww query >/dev/null 2>&1; then
+          if awww query >/dev/null 2>&1; then
             return 0
           fi
           sleep 0.1
         done
-        printf 'hyprdao-wallpapers: swww daemon did not become ready\n' >&2
+        printf 'hyprdao-wallpapers: awww daemon did not become ready\n' >&2
         return 1
       }
 
@@ -49,27 +49,27 @@ let
       fi
 
       if (( $# > 0 )) && [[ "$1" == "--restore" ]]; then
-        wait_for_swww
+        wait_for_awww
 
         if [[ -s "$state_file" ]] && grep -q '^wallpaper[[:space:]]*=' "$state_file"; then
           exec waypaper \
-            --backend swww \
+            --backend awww \
             --folder "$wallpaper_dir" \
             --state-file "$state_file" \
             --restore
         fi
 
         if [[ -n "$first_wallpaper" ]]; then
-          exec swww img "$first_wallpaper" \
+          exec awww img "$first_wallpaper" \
             --transition-type fade \
             --transition-duration 1.2
         fi
 
-        exec swww clear 030507
+        exec awww clear 030507
       fi
 
       exec waypaper \
-        --backend swww \
+        --backend awww \
         --folder "$wallpaper_dir" \
         --state-file "$state_file" \
         "$@"

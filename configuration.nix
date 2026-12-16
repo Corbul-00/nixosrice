@@ -122,7 +122,7 @@
     wget
     winetricks
     wine
-    wineWowPackages.staging
+    wineWow64Packages.staging
     unzip
     cabextract
     p7zip
@@ -133,7 +133,7 @@
     meslo-lgs-nf
     git
     doas
-    swww
+    awww
     yazi
     btop
     cava
@@ -332,12 +332,12 @@
     openssl
     vulkan-loader
     libGL
-    xorg.libX11
-    xorg.libXrandr
-    xorg.libXcursor
-    xorg.libXi
-    xorg.libXinerama
-    xorg.libXScrnSaver
+    libX11
+    libXrandr
+    libXcursor
+    libXi
+    libXinerama
+    libXScrnSaver
     # Add more if it complains (see below)
   ];
 

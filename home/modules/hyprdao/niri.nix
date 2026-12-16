@@ -311,7 +311,7 @@ in
     // Waybar and Dunst are systemd user services; do not spawn
     // them here or they will run twice.
 
-    spawn-at-startup "swww-daemon"
+    spawn-at-startup "awww-daemon"
     spawn-at-startup "hyprdao-wallpapers" "--restore"
     spawn-at-startup "nm-applet"
     // SDDM's Niri session does not export the desktop identity
@@ -898,7 +898,7 @@ in
 
   home.packages = with pkgs; [
     xwayland-satellite
-    swww
+    awww
     wl-clipboard
     polkit_gnome
     spawnDirectional

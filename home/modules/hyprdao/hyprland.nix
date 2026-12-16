@@ -9,6 +9,8 @@ in
     enable = true;
     # NixOS starts Hyprland through UWSM in configuration.nix.
     systemd.enable = false;
+    # Pin the config language; 26.11 default switches to "lua".
+    configType = "hyprlang";
 
     settings = {
       monitor = ",preferred,auto,1";
@@ -19,7 +21,7 @@ in
       "$mainMod" = "SUPER";
 
       exec-once = [
-        "swww-daemon"
+        "awww-daemon"
         "hyprdao-wallpapers --restore"
         "nm-applet"
       ];
