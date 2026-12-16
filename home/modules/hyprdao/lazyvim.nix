@@ -21,6 +21,7 @@
 
         opts = {
           transparent = true,
+          style = "night",
 
           styles = {
             sidebars = "transparent",
@@ -325,6 +326,15 @@
       }
     '';
 
+    plugins.lazyvim = ''
+      return {
+        "LazyVim/LazyVim",
+        opts = {
+          colorscheme = "tokyonight-night",
+        },
+      }
+    '';
+
     # DaoVim dashboard
     plugins.snacks = ''
       return {
@@ -348,7 +358,6 @@
       }
     '';
 
- 
     # Discord Rich Presence
     plugins.cord = ''
       return {
