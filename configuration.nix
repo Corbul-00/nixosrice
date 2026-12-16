@@ -198,7 +198,7 @@
     python3
   ];
 
-  #HYPRLAND_SDDM
+  #HYPRLAND_SDDM .
   programs.hyprland = {
     enable = true;
     withUWSM = true;
