@@ -176,16 +176,17 @@
   ;; Agenda files
   (setq org-agenda-files
         (list org-directory))
-
+  
   ;; Appearance
   (setq org-hide-emphasis-markers t
         org-startup-indented t
         org-startup-with-inline-images t
+        org-display-remote-inline-images 'skip
         org-startup-folded 'overview
         org-image-actual-width nil
         org-ellipsis " ▾"
         org-return-follows-link t)
-
+  
   ;; Source blocks
   (setq org-edit-src-content-indentation 0
         org-src-preserve-indentation t)
