@@ -219,7 +219,15 @@
 ;; (rustic, python, markdown, etc).
 
 ;;; Keybindings -------------------------------------------------------------------
-;; `map!` bindings go here as you add them.
+(map!
+ :leader
+ :desc "Open Zettelkasten"   "n z" (cmd! (dired "~/Zettelkasten"))
+ :desc "Open P-List"         "n p" (cmd! (find-file "~/Zettelkasten/permanent/P-List.org"))
+ :desc "Open NixOS config"   "n x" (cmd! (dired "/etc/nixos"))
+ :desc "Spring Autumn Cicada" "s a c" #'evil-undo
+
+ ;; Normal-state binds, no leader
+ :n "C-n" #'my/treemacs-toggle)
 
 ;;; Treemacs ----------------------------------------------------------------------
 (after! treemacs
