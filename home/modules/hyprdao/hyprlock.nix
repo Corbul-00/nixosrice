@@ -1,10 +1,9 @@
 { pkgs, ... }:
 
 let
-  assets = toString ./assets;
+  assets = ./assets;
   customLockscreen = "${assets}/lockscreen.png";
-  lockscreenPath =
-    if builtins.pathExists customLockscreen then customLockscreen else "screenshot";
+  lockscreenPath = if builtins.pathExists customLockscreen then customLockscreen else "screenshot";
 in
 {
   programs.hyprlock = {

@@ -2,7 +2,7 @@
 
 let
   palette = import ./palette.nix;
-  assets = toString ./assets;
+  assets = ./assets;
   customImage = "${assets}/fastfetch.png";
   hasCustomImage = builtins.pathExists customImage;
 
