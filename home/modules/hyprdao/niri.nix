@@ -82,6 +82,27 @@ let
       esac
     '';
   };
+
+  # Context-aware Super+J/K: in the overview they navigate
+  # workspaces, everywhere else they focus windows in the column.
+  # Niri binds have no overview-only scope, so ask the IPC.
+  # Usage: hyprdao-focus-vertical <down|up>
+  focusVertical = pkgs.writeShellApplication {
+    name = "hyprdao-focus-vertical";
+    runtimeInputs = with pkgs; [
+      niri
+      jq
+    ];
+    text = ''
+      direction="$1"
+      is_open="$(niri msg --json overview-state | jq -r '.is_open // false')"
+      if [ "$is_open" = "true" ]; then
+        niri msg action "focus-workspace-$direction"
+      else
+        niri msg action "focus-window-$direction"
+      fi
+    '';
+  };
 in
 {
   # ╔══════════════════════════════════════════════════════════════╗
@@ -658,8 +679,13 @@ in
       Super+Down { focus-window-down; }
       Super+H { focus-column-left; }
       Super+L { focus-column-right; }
-      Super+J { focus-window-down; }
-      Super+K { focus-window-up; }
+      // Vim vertical focus: windows normally, workspaces in overview.
+      Super+J hotkey-overlay-title="Focus Down / Workspace Down in Overview" {
+        spawn "hyprdao-focus-vertical" "down";
+      }
+      Super+K hotkey-overlay-title="Focus Up / Workspace Up in Overview" {
+        spawn "hyprdao-focus-vertical" "up";
+      }
 
       Super+Home { focus-column-first; }
       Super+End { focus-column-last; }
@@ -876,5 +902,6 @@ in
     wl-clipboard
     polkit_gnome
     spawnDirectional
+    focusVertical
   ];
 }
