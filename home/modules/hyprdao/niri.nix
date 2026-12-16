@@ -104,6 +104,36 @@ in
   # Blur landed upstream in 26.04; a ready-to-enable rule is
   # commented at the bottom of the window-rules section.
 
+  # Portal backends must live in the Home Manager profile:
+  # NIX_XDG_DESKTOP_PORTAL_DIR points at the per-user profile,
+  # so system-level extraPortals alone are invisible to the
+  # frontend. Without gnome.portal here, ScreenCast vanishes
+  # in Niri (Hyprland worked because hyprland.portal was here).
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gnome
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-hyprland
+    ];
+    config = {
+      common.default = [ "gtk" ];
+      hyprland.default = [
+        "hyprland"
+        "gtk"
+      ];
+      niri = {
+        default = [
+          "gtk"
+          "gnome"
+        ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
+    };
+  };
+
   xdg.configFile."niri/config.kdl".text = ''
 
     // ──────────────────────────────────────────────────────────────
@@ -263,6 +293,11 @@ in
     spawn-at-startup "swww-daemon"
     spawn-at-startup "hyprdao-wallpapers" "--restore"
     spawn-at-startup "nm-applet"
+    // SDDM's Niri session does not export the desktop identity
+    // into the systemd/D-Bus activation environment (UWSM does
+    // it for Hyprland). Without this the portal frontend cannot
+    // tell it is on Niri and never loads niri-portals.conf.
+    spawn-at-startup "sh" "-c" "export XDG_CURRENT_DESKTOP=niri XDG_SESSION_DESKTOP=niri XDG_SESSION_TYPE=wayland; dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE WAYLAND_DISPLAY DISPLAY; systemctl --user restart xdg-desktop-portal"
     spawn-at-startup "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
 
 
