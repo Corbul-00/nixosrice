@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   programs.starship = {
@@ -34,6 +39,8 @@
       # Remove a mensagem de boas vindas
       set -U fish_greeting
 
+      set -g fish_color_autosuggestion 596674 
+
       # Direnv
       set -gx DIRENV_LOG_FORMAT ""
 
@@ -43,7 +50,7 @@
       # Cores do LS
       set -x LS_COLORS "di=1;94:ln=1;36:so=1;35:pi=1;33:ex=1;97:bd=1;38;5;110:cd=1;38;5;110:su=1;31:sg=1;31:tw=1;34:ow=1;34:fi=38;5;67:*.md=38;5;67:*.c=1;36:*.rb=1;36:*.ele=1;36:*.el=1;36:*.ipynb=1;36:*.py=1;36:*.cpp=1;1;36:*.rs=1;36:*.lua=1;36:*.log=38;5;:*.str=92:"
 
-      
+
     '';
 
     shellAliases = {
@@ -61,13 +68,13 @@
 
       # Aliases solicitados na migração
       #grep = "rg";
-      fzf = "sk"; 
+      fzf = "sk";
 
-      # O alias tm (tmuxinator) foi desativado. 
+      # O alias tm (tmuxinator) foi desativado.
       # Se quiser gerenciar sessões no Zellij, você pode usar layouts KDL.
-      # tm = "zellij --layout"; 
-    #} // {
-    #  sudo = "doas";
+      # tm = "zellij --layout";
+      #} // {
+      #  sudo = "doas";
     };
 
     # Funções do Fish no formato Nix
