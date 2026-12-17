@@ -256,6 +256,12 @@
   services.gvfs.enable = true; # Montagem automática, lixeira e redes
   services.tumbler.enable = true; # Geração de miniaturas para imagens e vídeos
 
+  # Prevent GVFS fuse mount during Home Manager activation at boot.
+  # dconf activation pokes the session bus before login, gvfsd-fuse
+  # mounts ~/.gvfs, crashes when the temporary bus closes, and
+  # leaves a dead mount that Thunar trips over.
+  systemd.services.home-manager-corbul.environment.GVFS_DISABLE_FUSE = "1";
+
   #NVIDIA_DO_DIABO
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
