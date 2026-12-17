@@ -216,6 +216,7 @@
       qtmultimedia
       qtvirtualkeyboard
       qt5compat
+      bat
     ];
 
   };
