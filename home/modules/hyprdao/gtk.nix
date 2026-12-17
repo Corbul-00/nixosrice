@@ -71,6 +71,9 @@ let
         \( -name '*.css' -o -name 'index.theme' \) -exec sed -i \
         -e 's/hyprlain/Hyprdao/gI' \
         -e 's/#ce7688/#4A7FB5/gI' \
+        -e 's/#ce7688/#4A7FB5/gI' \
+        -e 's/#844c57/#12365E/gI' \
+        -e 's/#ffb1c3/#9FC3E8/gI' \
         -e 's/#050505/#090D12/gI' \
         -e 's/#000000/#030507/gI' \
         -e 's/#c0bfbc/#F2F4F6/gI' \
