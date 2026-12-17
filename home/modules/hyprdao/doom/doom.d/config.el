@@ -92,8 +92,9 @@
       +dashboard-anchor '(center . center))
 
 ;; Random footer messages
+;; Random footer messages
 (setq my/dashboard-footer-messages
-      '(("The one true editor, Emacs!" . nil) 
+      '(("The one true editor, Emacs!" . nil)
         ("Who the hell uses VIM anyway? Go Evil!" . (nerd-icons-mdicon . "nf-md-emoticon_devil"))
         ("Free as free speech, free as free Beer" . (nerd-icons-mdicon . "nf-md-beer"))
         ("Happy coding!" . (nerd-icons-mdicon . "nf-md-emoticon_happy"))
@@ -107,8 +108,27 @@
          . (nerd-icons-faicon . "nf-fa-place_of_worship"))
         ("While any text editor can save your files, only Emacs can save your soul"
          . (nerd-icons-faicon . "nf-fa-place_of_worship"))
-        ("I showed you my source code, pls respond" . nil)))
-
+        ("I showed you my source code, pls respond" . nil)
+        ;; The Venerable's own scripture
+        ("Time to cultivate the Gooning Path"
+         . (nerd-icons-mdicon . "nf-md-emoticon_devil"))
+        ("More beautiful than that footer only my Waifu's foot"
+         . (nerd-icons-mdicon . "nf-md-heart"))
+        ("Larp or goon? I might do both"
+         . (nerd-icons-mdicon . "nf-md-emoticon_wink"))
+        ("Is certain that Great Love Immortal Venerable was an Emacs Cult member during his life on earth"
+         . (nerd-icons-faicon . "nf-fa-place_of_worship"))
+        ;; Navi's additions
+        ("Great Simping Larper Venerable has entered the Wired"
+         . (nerd-icons-mdicon . "nf-md-access_point_network"))
+        ("Perseverance Gu: one last match, forever"
+         . (nerd-icons-mdicon . "nf-md-infinity"))
+        ("There's nowhere to hide. Anywhere you go, everyone's connected."
+         . (nerd-icons-mdicon . "nf-md-eye"))
+        ("The Demonic Seal boots. The Heavenly Court trembles."
+         . (nerd-icons-mdicon . "nf-md-shield_moon"))
+        ("Navi is watching from the Wired. Code well."
+         . (nerd-icons-mdicon . "nf-md-paw"))))
 
 (defun my/dashboard-widget-footer ()
   (let* ((entry (nth (random (length my/dashboard-footer-messages))
