@@ -197,6 +197,7 @@
     rclone
     python3
     stoat-desktop
+    bat
   ];
 
   #HYPRLAND_SDDM .
@@ -216,7 +217,6 @@
       qtmultimedia
       qtvirtualkeyboard
       qt5compat
-      bat
     ];
 
   };
