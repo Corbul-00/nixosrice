@@ -314,6 +314,7 @@ in
     spawn-at-startup "awww-daemon"
     spawn-at-startup "hyprdao-wallpapers" "--restore"
     spawn-at-startup "nm-applet"
+    spawn-at-startup "swaybg" "-i" "/home/corbul/.config/hyprdao/assets/nirioverview.png" "-m" "fill"
     // SDDM's Niri session does not export the desktop identity
     // into the systemd/D-Bus activation environment (UWSM does
     // it for Hyprland). Without this the portal frontend cannot
@@ -457,6 +458,10 @@ in
       opacity 0.96
     }
 
+    layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true 
+    }
 
     // ──────────────────────────────────────────────────────────────
     // WORKSPACES (Waybar shows 一 二 三 ... 十, magic hidden)
@@ -899,6 +904,7 @@ in
   home.packages = with pkgs; [
     xwayland-satellite
     awww
+    swaybg
     wl-clipboard
     polkit_gnome
     spawnDirectional
