@@ -349,7 +349,7 @@ in
           width: 100%;
           height: 100%;
           background: ${palette.void};
-          opacity: 0.78;
+          opacity: 1;
           z-index: -1;
           pointer-events: none;
         }
