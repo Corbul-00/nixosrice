@@ -333,13 +333,39 @@ in
           color: var(--hyprdao-ink) !important;
         }
 
+        /* One single backdrop layer paints the 88% void for the
+           whole window (the acrylic-theme trick). Every surface
+           below stays transparent so alpha never stacks. */
+        body {
+          position: relative;
+        }
+
+        body::before {
+          content: "";
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: ${palette.void};
+          opacity: 0.88;
+          z-index: -1;
+          pointer-events: none;
+        }
+
+        [class*="titleBar"],
+        [class*="typeWindows"],
+        [class*="winButton"] {
+          background: transparent !important;
+        }
+
         [class*="guilds"] {
-          background: var(--hyprdao-void) !important;
+          background: transparent !important;
           border-right: 1px solid var(--hyprdao-border) !important;
         }
 
         [class*="sidebar"] {
-          background: var(--hyprdao-panel) !important;
+          background: transparent !important;
           border-right: 1px solid var(--hyprdao-border) !important;
         }
 
@@ -347,16 +373,16 @@ in
         [class*="contentRegionScroller"],
         [class*="chatContent"],
         [class*="chat"] {
-          background: var(--hyprdao-void) !important;
+          background: transparent !important;
         }
 
         [class*="membersWrap"],
         [class*="members"] {
-          background: var(--hyprdao-panel) !important;
+          background: transparent !important;
         }
 
         [class*="panels"] {
-          background: var(--hyprdao-panel) !important;
+          background: transparent !important;
           border-top: 1px solid var(--hyprdao-border) !important;
           border-radius: 0 !important;
         }
@@ -370,7 +396,7 @@ in
         [class*="peopleList"],
         [class*="nowPlayingColumn"],
         [class*="friendsTable"] {
-          background: var(--hyprdao-void) !important;
+          background: transparent !important;
         }
 
         [class*="tabBar"] {
@@ -568,7 +594,7 @@ in
          * ================================================================ */
 
         [class*="messageList"] {
-          background: var(--hyprdao-void) !important;
+          background: transparent !important;
         }
 
         [class*="message"]:hover {
