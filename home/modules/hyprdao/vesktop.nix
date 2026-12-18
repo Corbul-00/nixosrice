@@ -320,13 +320,16 @@ in
          * HARD RESET OF DISCORD VISUAL-REFRESH GRAY SURFACES
          * ================================================================ */
 
+        /* Stacked alpha layers multiply to opaque: the shell
+           layers stay fully transparent and only the leaf
+           surfaces (chat, sidebar, guilds) paint the 88% void. */
         body,
         #app-mount,
         [class*="appMount"],
         [class*="app_"],
         [class*="base_"],
         [class*="bg_"] {
-          background: var(--hyprdao-void) !important;
+          background: transparent !important;
           color: var(--hyprdao-ink) !important;
         }
 
