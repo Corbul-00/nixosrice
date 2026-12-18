@@ -333,9 +333,10 @@ in
           color: var(--hyprdao-ink) !important;
         }
 
-        /* One single backdrop layer paints the 88% void for the
+        /* One single backdrop layer paints the 78% void for the
            whole window (the acrylic-theme trick). Every surface
-           below stays transparent so alpha never stacks. */
+           below stays transparent so alpha never stacks.
+           Tune transparency here only: lower = more see-through. */
         body {
           position: relative;
         }
@@ -354,7 +355,10 @@ in
         }
 
         [class*="titleBar"],
-        [class*="typeWindows"],
+        [class*="typeWindows"] {
+          background: var(--hyprdao-panel-solid) !important;
+        }
+
         [class*="winButton"] {
           background: transparent !important;
         }
