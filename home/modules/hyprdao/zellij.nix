@@ -70,8 +70,8 @@ in
               bind "Alt f" { ToggleFloatingPanes; }
               bind "Alt Shift f" { ToggleFocusFullscreen; }
               bind "Alt e" { TogglePaneEmbedOrFloating; }
-              bind "Alt r" { SwitchToMode "renamepane"; }
-              bind "Alt Shift r" { SwitchToMode "renametab"; }
+              bind "Alt r" { SwitchToMode "renamepane"; PaneNameInput 0; }
+              bind "Alt Shift r" { SwitchToMode "renametab"; TabNameInput 0; }
 
               // Tabs by number, like Niri workspaces
               bind "Alt 1" { GoToTab 1; }
