@@ -22,6 +22,10 @@ in
       simplified_ui = false;
       # No session resurrection surprises: fresh seal each launch.
       session_serialization = false;
+      # No startup tips / release notes: config is declarative, the
+      # "don't show again" write to config.kdl would fail anyway.
+      show_startup_tips = false;
+      show_release_notes = false;
 
       themes.hyprdao = {
         fg = palette.ink;
