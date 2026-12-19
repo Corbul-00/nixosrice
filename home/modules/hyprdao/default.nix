@@ -19,5 +19,6 @@
     ./vesktop.nix
     ./mpv.nix
     ./greatlovefetch.nix
+    ./zellij.nix
   ];
 }
