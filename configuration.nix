@@ -198,6 +198,7 @@
     python3
     stoat-desktop
     bat
+    zellij
   ];
 
   #HYPRLAND_SDDM .
