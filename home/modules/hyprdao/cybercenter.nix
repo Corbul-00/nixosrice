@@ -17,7 +17,7 @@
         hash = "sha256-t3bHFPcucT9MnRRyo6tpD1TnGrugAM7OiwZ5pgxMab8=";
       };
 
-      cargoHash = lib.fakeHash; # same: first build prints it
+      cargoHash = "sha256-CMA8rpxmPMIAGuj0+Li3rOiHqhLz9FHcT9X+yaAbhv0="; # same: first build prints it
 
       nativeBuildInputs = [ pkgs.pkg-config ];
       buildInputs = [
