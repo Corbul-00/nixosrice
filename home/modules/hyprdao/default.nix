@@ -20,5 +20,6 @@
     ./mpv.nix
     ./greatlovefetch.nix
     ./zellij.nix
+    ./cybercenter.nix
   ];
 }
