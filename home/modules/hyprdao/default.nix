@@ -22,5 +22,6 @@
     ./zellij.nix
     ./cybercenter.nix
     ./btop.nix
+    ./termusic.nix
   ];
 }
