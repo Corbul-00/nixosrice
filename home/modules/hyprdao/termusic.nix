@@ -6,7 +6,7 @@
 }:
 
 let
-  palette = import ./hyprdao/palette.nix;
+  palette = import ./palette.nix;
 in
 
 {
