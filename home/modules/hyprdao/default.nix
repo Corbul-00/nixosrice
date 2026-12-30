@@ -21,5 +21,6 @@
     ./greatlovefetch.nix
     ./zellij.nix
     ./cybercenter.nix
+    ./btop.nix
   ];
 }

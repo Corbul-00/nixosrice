@@ -15,7 +15,7 @@
     ./home/modules/fish/default.nix
     ./home/modules/rg-cli/default.nix
     #./home/modules/fastfetch/default.nix
-    ./home/modules/btop/default.nix
+    #./home/modules/btop/default.nix
     ./home/modules/librewolf/default.nix
     ./home/modules/mangohud/default.nix
     ./home/modules/yazi/default.nix
