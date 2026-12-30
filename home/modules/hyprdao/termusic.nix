@@ -6,7 +6,7 @@
 }:
 
 let
-  palette = import ./palette.nix;
+  palette = import ../hyprdao/palette.nix;
 in
 
 {
@@ -26,41 +26,41 @@ in
     protocols = ["ueberzug", "sixel", "kitty", "iterm2"]
 
     [style.library]
-    foreground_color = "${palette.ink}"
+    foreground_color = "Foreground"
     background_color = "Reset"
-    border_color = "${palette.border}"
-    highlight_color = "${palette.bright}"
+    border_color = "Blue"
+    highlight_color = "LightBlue"
     highlight_symbol = "🎵"
 
     [style.playlist]
-    foreground_color = "${palette.ink}"
+    foreground_color = "Foreground"
     background_color = "Reset"
-    border_color = "${palette.border}"
-    highlight_color = "${palette.bright}"
+    border_color = "Blue"
+    highlight_color = "LightBlue"
     highlight_symbol = "🎶"
     current_track_symbol = "►"
     use_loop_mode_symbol = true
 
     [style.lyric]
-    foreground_color = "${palette.ink}"
+    foreground_color = "Foreground"
     background_color = "Reset"
-    border_color = "${palette.border}"
+    border_color = "Blue"
 
     [style.progress]
-    foreground_color = "${palette.accent}"
+    foreground_color = "Blue"
     background_color = "Reset"
-    border_color = "${palette.border}"
+    border_color = "Blue"
 
     [style.important_popup]
-    foreground_color = "${palette.mist}"
+    foreground_color = "LightCyan"
     background_color = "Reset"
-    border_color = "${palette.mist}"
+    border_color = "LightCyan"
 
     [style.fallback]
-    foreground_color = "${palette.ink}"
+    foreground_color = "Foreground"
     background_color = "Reset"
-    border_color = "${palette.border}"
-    highlight_color = "${palette.bright}"
+    border_color = "Blue"
+    highlight_color = "LightBlue"
 
     [theme]
     name = "hyprdao"
